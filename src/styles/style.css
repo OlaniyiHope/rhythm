@@ -1,0 +1,415 @@
+:root {
+  --bg: #fbf9f4;
+  --ink: #211e1a;
+  --red: #b43522;
+  --rule: #cfc9bf;
+  --muted: #655f57;
+  --serif: "Newsreader Variable", Georgia, serif;
+}
+.dark {
+  --bg: #191918;
+  --ink: #f7f2e9;
+  --red: #ff896e;
+  --rule: #484541;
+  --muted: #c4bdb5;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 15px "DM Sans Variable",
+    sans-serif;
+}
+main,
+.bar,
+footer {
+  width: min(88%, 1220px);
+  margin: auto;
+}
+.bar,
+.row,
+.actions,
+nav,
+.carousel,
+a,
+button,
+small,
+.line,
+.thumbs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bar,
+.row,
+.line {
+  justify-content: space-between;
+}
+.bar {
+  height: 105px;
+  position: relative;
+}
+button,
+a {
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+button:hover,
+a:hover,
+.current,
+.section a,
+article > a,
+small {
+  color: var(--red);
+}
+svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.brand {
+  font: 600 clamp(32px, 3.6vw, 55px) var(--serif);
+  letter-spacing: -0.055em;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding-top: 9px;
+}
+.brand svg {
+  width: 1.15em;
+  height: auto;
+  margin: -0.22em 4px 0 0;
+}
+.brand em {
+  font-weight: 400;
+}
+.actions {
+  gap: 24px;
+}
+.bar .actions:first-child button,
+nav a:last-child {
+  border-left: 1px solid var(--rule);
+  padding-left: 22px;
+}
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  background: #b33421;
+  color: white;
+  border-radius: 5px;
+  padding: 14px 23px;
+  font-weight: 650;
+  gap: 15px;
+}
+.cta:hover {
+  background: #922715;
+  color: white;
+}
+.bar .cta {
+  padding: 11px 20px;
+}
+nav {
+  border-block: 1px solid var(--rule);
+  justify-content: center;
+  gap: clamp(20px, 3.5vw, 60px);
+  height: 57px;
+  font-weight: 600;
+}
+nav a {
+  position: relative;
+  gap: 6px;
+}
+.current:after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+}
+main {
+  padding: 44px 0 70px;
+  min-height: 60vh;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  gap: 5%;
+  align-items: center;
+}
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.picture {
+  height: 100%;
+}
+.picture img {
+  height: 100%;
+  aspect-ratio: 1.46;
+}
+small {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--red);
+  font-weight: 800;
+}
+i {
+  width: 31px;
+  height: 2px;
+  background: currentColor;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 20px 0 14px;
+  line-height: 1.03;
+}
+h1 {
+  font-size: clamp(44px, 4.7vw, 70px);
+}
+.intro h1 {
+  max-width: 8.25em;
+  margin: 24px 0 12px;
+}
+.by {
+  font-weight: 600;
+}
+.excerpt,
+.verse,
+p {
+  white-space: pre-wrap;
+  font: 400 21px/1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+.excerpt {
+  color: var(--muted);
+  margin: 23px 0 26px;
+  font-size: clamp(17px, 1.5vw, 22px);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mark svg {
+  width: 22px;
+  height: 22px;
+}
+.carousel {
+  justify-content: center;
+  gap: 11px;
+  height: 81px;
+  border-bottom: 1px solid var(--rule);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 10px;
+  background: var(--rule);
+}
+.active {
+  background: var(--red);
+}
+.carousel button:first-child,
+.carousel button:last-child {
+  padding: 7px;
+}
+h2 {
+  font-size: clamp(31px, 3vw, 46px);
+  margin: 40px 0 24px;
+}
+.section h2 {
+  margin: 0;
+}
+.section {
+  margin: 35px 0 23px;
+}
+.section a {
+  font-weight: 650;
+}
+.grid,
+.panel,
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 2.6%;
+  color: var(--muted);
+}
+.grid img {
+  aspect-ratio: 1.65;
+}
+.grid .row {
+  margin-top: 17px;
+}
+h3 {
+  font-size: 31px;
+  margin: 10px 0;
+  color: var(--ink);
+}
+article,
+form {
+  max-width: 690px;
+  margin: 0 auto;
+}
+article .row {
+  margin: 32px 0;
+}
+article img {
+  margin: 30px 0;
+  max-height: 360px;
+}
+.verse {
+  font-size: 23px;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 14px;
+  width: 100%;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+main > input,
+main > select {
+  margin-bottom: 25px;
+}
+form {
+  display: grid;
+  gap: 15px;
+  margin: 25px 0;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding-bottom: 40px;
+}
+footer form {
+  display: flex;
+}
+.panel,
+.plans {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: inherit;
+}
+.scroll {
+  max-height: 520px;
+  overflow: auto;
+}
+.line {
+  width: 100%;
+  text-align: left;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.thumbs button {
+  min-width: 0;
+}
+.plans section {
+  border-top: 1px solid var(--rule);
+  margin-top: 30px;
+}
+@media (max-width: 960px) {
+  .bar span {
+    display: none;
+  }
+  .actions {
+    gap: 13px;
+  }
+  .bar .actions:first-child button {
+    padding-left: 12px;
+  }
+  main,
+  .bar,
+  footer {
+    width: 92%;
+  }
+  .hero {
+    gap: 4%;
+    grid-template-columns: 49% 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .bar {
+    height: 115px;
+    padding-top: 55px;
+  }
+  .brand {
+    top: 12px;
+    font-size: min(9vw, 37px);
+  }
+  nav {
+    height: 47px;
+    gap: 0;
+    justify-content: space-evenly;
+    font-size: 13px;
+  }
+  nav a:last-child {
+    padding-left: 6px;
+  }
+  nav svg {
+    display: none;
+  }
+  .current:after {
+    bottom: -15px;
+  }
+  .bar .cta {
+    padding: 8px 13px;
+  }
+  main {
+    padding-top: 22px;
+  }
+  .hero,
+  .panel,
+  .grid,
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .picture img {
+    aspect-ratio: 1.65;
+  }
+  .intro h1 {
+    margin-top: 17px;
+  }
+  .excerpt {
+    margin: 17px 0;
+  }
+  .carousel {
+    height: 65px;
+  }
+  .section {
+    margin: 25px 0 16px;
+  }
+  .section h2 {
+    font-size: 26px;
+  }
+  .section a {
+    font-size: 12px;
+    gap: 3px;
+  }
+  footer form {
+    display: grid;
+  }
+  .verse {
+    font-size: 19px;
+  }
+}

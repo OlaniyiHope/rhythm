@@ -1,124 +1,85 @@
-import React, { useState, useRef } from "react";
-import { Search, Bookmark, Mail, X, ChevronDown, House } from "lucide-react";
-import { topics } from "../data/posts";
-export function Logo() {
-  return (
-    <a className="logo" href="/">
-      <svg viewBox="0 0 56 48" width="49" aria-hidden="true">
-        <g stroke="#e38046" strokeWidth="2.2" strokeLinecap="round">
-          {Array.from({ length: 9 }, (_, i) => (
-            <path
-              key={i}
-              d="M28 2v6"
-              transform={"rotate(" + (i - 4) * 19 + " 28 24)"}
-            />
-          ))}
-        </g>
-        <circle cx="28" cy="24" r="12" fill="#ef9051" />
-        <path
-          fill="currentColor"
-          stroke="white"
-          strokeWidth="1.5"
-          d="M28 45Q18 36 1 36V18Q21 18 28 30Q35 18 55 18V36Q38 36 28 45M28 44Q22 29 7 26M28 44Q34 29 49 26"
-        />
-      </svg>
-      Rhythms <i>of</i> Hope
-    </a>
-  );
-}
-export default function Header({ page, q }) {
-  const dialog = useRef(),
-    [msg, set] = useState("");
-  async function subscribe(e) {
-    e.preventDefault();
-    set("Saving…");
-    try {
-      const r = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: e.target.email.value }),
-      });
-      if (r.status !== 201) throw Error();
-      set("You’re on the list.");
-    } catch {
-      set("Please check your email and try again.");
-    }
-  }
+import React from "react";
+import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { Search, Moon, Sun, Bookmark } from "lucide-react";
+import { api } from "../services/api";
+import { signin } from "../services/library";
+import { useLibrary } from "../context/Library";
+export default function Header() {
+  const { email, admin } = useLibrary();
+  const page = useLocation().pathname.slice(1) || "home";
+  const [dark, theme] = useState(localStorage.dark === "true");
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.dark = dark;
+  }, [dark]);
+  const nav = ["Home", "Poems", "Books", "Blog", "About", "Contact"];
   return (
     <header>
-      <div className="wrap mast">
-        <Logo />
-        <form className="search" action="/search">
-          <button aria-label="Search">
-            <Search size={19} />
-          </button>
-          <input
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder="Search poems, stories, and more..."
-            required
-          />
-        </form>
-        <a className="saved" href="/saved" aria-label="Saved posts">
-          <Bookmark size={19} />
-          <span>Saved</span>
-        </a>
-        <button className="btn" onClick={() => dialog.current.showModal()}>
-          <Mail size={17} />
-          Subscribe
-        </button>
-      </div>
       <div className="bar">
-        <nav className="wrap">
-          {["Latest", "Poetry", ...Object.keys(topics), "Books"].map((c, i) => {
-            const url = i ? "/" + c.toLowerCase() : "/";
-            return (
-              <a
-                key={c}
-                aria-current={page === url ? "page" : undefined}
-                href={url}
-              >
-                {!i && <House size={16} />}
-                {c}
-              </a>
-            );
-          })}
-          <details>
-            <summary>
-              More <ChevronDown size={15} />
-            </summary>
-            <div>
-              {["About", "Services", "Contact", "Collection"].map((c) => (
-                <a key={c} href={"/" + c.toLowerCase()}>
-                  {c}
-                </a>
-              ))}
-            </div>
-          </details>
-        </nav>
-      </div>
-      <dialog ref={dialog}>
-        <button aria-label="Close" onClick={() => dialog.current.close()}>
-          <X />
-        </button>
-        <h2>Letters from Rhythms of Hope</h2>
-        <p>Join the email list for new poems and reflections.</p>
-        {msg !== "You’re on the list." && (
-          <form onSubmit={subscribe}>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="Email address"
-            />
-            <button className="btn" disabled={msg === "Saving…"}>
-              Subscribe
+        <div className="actions">
+          <a href="#search" aria-label="Search">
+            <Search />
+            <span>Search</span>
+          </a>
+          <button aria-label="Change theme" onClick={() => theme(!dark)}>
+            {dark ? <Sun /> : <Moon />}
+          </button>
+        </div>
+        <a className="brand" href="#home">
+          <svg
+            viewBox="0 0 64 54"
+            width="55"
+            fill="none"
+            stroke="var(--red)"
+            strokeWidth="2.5"
+          >
+            {Array.from({ length: 13 }, (_, i) => (
+              <path
+                key={i}
+                d="M32 3V15"
+                transform={"rotate(" + (i - 6) * 14 + " 32 32)"}
+              />
+            ))}
+            <path fill="var(--red)" d="M18 32a14 14 0 0 1 28 0Z" />
+            <path d="M2 36Q17 34 32 41Q47 34 62 36M5 41Q17 40 32 47Q47 40 59 41M9 46Q19 46 32 52Q45 46 55 46" />
+          </svg>
+          Rhythms <em>of</em> Hope
+        </a>
+        <div className="actions">
+          {email ? (
+            <button
+              onClick={async () => {
+                await api("logout");
+                location.replace("/");
+                location.reload();
+              }}
+            >
+              Sign out
             </button>
-          </form>
-        )}
-        <p role="status">{msg}</p>
-      </dialog>
+          ) : (
+            <button onClick={signin}>Sign in</button>
+          )}
+          <a className="cta" href={admin ? "#admin" : "#subscribe"}>
+            {admin ? "Dashboard" : "Subscribe"}
+          </a>
+        </div>
+      </div>
+      <nav>
+        {nav.map((n) => (
+          <a
+            key={n}
+            className={page === n.toLowerCase() ? "current" : ""}
+            href={"#" + n.toLowerCase()}
+          >
+            {n}
+          </a>
+        ))}
+        <a href="#saved">
+          <Bookmark size={16} />
+          Saved
+        </a>
+      </nav>
     </header>
   );
 }

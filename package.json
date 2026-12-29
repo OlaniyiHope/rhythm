@@ -1,27 +1,20 @@
 {
-  "name": "rhythms-of-hope",
-  "version": "1.0.0",
-  "description": "",
-  "scripts": {
-    "dev": "node server.js --dev",
-    "start": "node server.js",
-    "build": "vite build",
-    "inbox": "node server/inbox.js",
-    "subscribers": "node server/subscribers.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "UNLICENSED",
+  "name": "@hope/web",
+  "private": true,
   "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.0",
-    "@fontsource/dm-serif-display": "^6.0.0",
-    "@fontsource/lora": "^6.0.0",
-    "@libsql/client": "^0.18.0",
-    "express": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.9.0"
+  },
+  "devDependencies": {
     "vite": "^8.4.6"
   }
 }
