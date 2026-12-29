@@ -1,10 +1,8 @@
 {
-  "framework": "vite",
-  "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|art/).*)",
-      "destination": "/index.html"
+      "source": "/api/:path*",
+      "destination": "https://rhythmbackend.onrender.com/api/:path*"
     }
   ]
 }
